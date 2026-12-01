@@ -1,5 +1,6 @@
 import { Routes, Route, BrowserRouter } from "react-router-dom"
 import Inicio from "./pages/inicio"
+import Carrinho from "./pages/carrinho"
 import './App.css'
 
 function App() {
@@ -7,6 +8,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Inicio />} />
+        <Route path="/carrinho" element={<Carrinho />} />
       </Routes>
     </BrowserRouter>
   )

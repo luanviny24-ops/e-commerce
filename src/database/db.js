@@ -1,12 +1,18 @@
 import { openDB } from "idb"
 
-const dbPromise = openDB('meu-db', 1, {
+const dbPromise = openDB('meu-db', 2, {
   upgrade(db) {
     if (!db.objectStoreNames.contains('produtos')) {
       db.createObjectStore('produtos', {
-         keyPath: 'id',
-        autoIncrement: true 
-        })
+        keyPath: 'id',
+        autoIncrement: true
+      })
+    }
+
+    if (!db.objectStoreNames.contains('carrinho')) {
+      db.createObjectStore('carrinho', {
+        keyPath: 'produtoId'
+      })
     }
   }
 })
@@ -45,4 +51,45 @@ export const atualizarProduto = async (id, produto) => {
         ...produto,
         id: Number(id)
     })
+}
+
+export const adicionarAoCarrinho = async (produto) => {
+    const db = await dbPromise
+    const itemExistente = await db.get('carrinho', produto.id)
+
+    if (itemExistente) {
+        return await db.put('carrinho', {
+            ...itemExistente,
+            quantidade: itemExistente.quantidade + 1
+        })
+    }
+
+    return await db.put('carrinho', {
+        produtoId: produto.id,
+        nome: produto.nome,
+        preco: produto.preco,
+        quantidade: 1
+    })
+}
+
+export const listarCarrinho = async () => {
+    const db = await dbPromise
+
+    return await db.getAll('carrinho')
+}
+
+export const atualizarQuantidade = async (produtoId, quantidade) => {
+    const db = await dbPromise
+    const item = await db.get('carrinho', Number(produtoId))
+
+    return await db.put('carrinho', {
+        ...item,
+        quantidade: quantidade
+    })
+}
+
+export const removerDoCarrinho = async (produtoId) => {
+    const db = await dbPromise
+
+    return await db.delete('carrinho', Number(produtoId))
 }
