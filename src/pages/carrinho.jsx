@@ -1,5 +1,6 @@
 import ThemeButton from "../components/theme-button"
 import '../App.css'
+import '../carrinho.css'
 import { useState, useEffect } from "react"
 import { listarCarrinho, atualizarQuantidade, removerDoCarrinho } from "../database/db"
 
