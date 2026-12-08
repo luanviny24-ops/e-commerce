@@ -81,7 +81,8 @@ export const listarCarrinho = async () => {
 export const atualizarQuantidade = async (produtoId, quantidade) => {
     const db = await dbPromise
     const item = await db.get('carrinho', Number(produtoId))
-
+    if (!item) return
+    // Se o item não existe no carrinho, não faz nada
     return await db.put('carrinho', {
         ...item,
         quantidade: quantidade
