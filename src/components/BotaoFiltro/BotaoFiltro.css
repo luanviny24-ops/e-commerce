@@ -1,0 +1,5 @@
+.Filtros select {
+    background-color: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda-campo, #224e38);
+}
