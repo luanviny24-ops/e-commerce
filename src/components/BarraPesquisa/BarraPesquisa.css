@@ -1,0 +1,12 @@
+.Filtros input {
+    flex: 1;
+    min-width: 200px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda-campo, #224e38);
+    box-shadow: 0 4px 6px -4px var(--sombra, rgba(36, 35, 30, 0.12));
+}
+
+.Filtros input:focus {
+    box-shadow: 0 6px 10px -4px var(--foco-anel, rgba(34, 78, 56, 0.28));
+}
