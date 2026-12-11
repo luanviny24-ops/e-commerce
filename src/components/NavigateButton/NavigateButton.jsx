@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-
+import "./NavigateButton.css";
 
 function NavigateButton({ path, nome }) {
   return (

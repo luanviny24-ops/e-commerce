@@ -1,12 +1,11 @@
-import ThemeButton from "../components/theme-button"
-import '../App.css'
-import '../carrinho.css'
+import './css/Carrinho.css'
+import NavigateButton from "../components/NavigateButton/NavigateButton"
 import { useState, useEffect } from "react"
+import { useTheme } from "../context/useTheme"
 import { listarCarrinho, atualizarQuantidade, removerDoCarrinho } from "../database/db"
 
 export default function Carrinho() {
-  const [dark, setDark] = useState(false)
-  const tema = dark ? 'temaClaro' : 'temaEscuro'
+  const { tema } = useTheme()
   const [itens, setItens] = useState([])
   const [erro, setErro] = useState('')
 
@@ -48,8 +47,7 @@ export default function Carrinho() {
 
   return (
     <section id={tema}>
-      <ThemeButton dark={dark} onToggle={() => setDark(!dark)} />
-
+     <NavigateButton path="/" nome="Voltar" />
       <h1>Carrinho</h1>
 
       {erro && <p className="erro">{erro}</p>}

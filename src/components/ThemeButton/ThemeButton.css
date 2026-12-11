@@ -1,0 +1,29 @@
+.theme-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 50;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background-color: var(--botao-tema-bg, #2e2e2c);
+    border: 1px solid var(--borda-botao-tema, transparent);
+    color: #f8f6f1;
+    box-shadow: 0 6px 18px var(--sombra, rgba(36, 35, 30, 0.22));
+}
+
+.theme-button:hover {
+    background-color: var(--botao-tema-hover, #3d3c37);
+}
+
+@media (max-width: 650px) {
+    .theme-button {
+        bottom: 14px;
+        right: 14px;
+    }
+}

@@ -1,233 +1,252 @@
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
 
-#temaClaro{
-  background-color: aliceblue;
-  transition: background-color 0.3s, color 0.3s;
-  color: black;
-  h1,h2,h3,button,input,ul{
-    color: black;
-  }
-  button,input{
-    background-color: black;
-    color: aliceblue;
-    border-color: aliceblue;
-   &:hover {
-    border-color: var(--accent-border);
-  }
-  }hr{
-    background-color: aliceblue;
-    color: black;
-    border-color: black;
-  }
-   .navigation{
-    color: black;
-  }
-  
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-#temaEscuro{
-  background-color: black;
-  transition: background-color 0.3s, color 0.3s;
-  color: aliceblue;
-  h1,h2,h3,button,input,ul{
-    color: rgb(213, 189, 222);
-  }
-  button,input{
-    background-color: aliceblue;
-    color: black;
-    border-color: black;
-    &:hover {
-    border-color: var(--accent-border);
-  }
-  }hr{
-    background-color: black;
-    color: aliceblue;
-    border-color: aliceblue;
-  } .navigation{
-    color: aliceblue;
-  }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    background-color: var(--fundo, #f4f2ec);
+    color: var(--texto, #2e2e2c);
 }
 
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+button,
+input,
+textarea,
+select {
+    font: inherit;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
+a {
+    color: var(--primaria-texto, #224e38);
     text-decoration: none;
-    transition: box-shadow 0.3s;
+}
 
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
+a:hover {
+    text-decoration: underline;
+}
 
-  @media (max-width: 1024px) {
-    margin-top: 20px;
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background-color: var(--primaria, #224e38);
+    color: var(--botao-texto, #f8f6f1);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: var(--primaria-hover, #183a29);
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--foco-anel, rgba(34, 78, 56, 0.35));
+    outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+    padding: 11px;
+    border: 2px solid var(--borda-campo, #224e38);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--superficie, #f4f2ec);
+    color: var(--texto, #2e2e2c);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--texto-secundario, #56544e);
+    opacity: 0.85;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--borda-foco, #183a29);
+    box-shadow: 0 0 0 3px var(--foco-anel, rgba(34, 78, 56, 0.2));
+}
+
+/* =========================
+   TEMAS
+========================= */
+
+:root,
+#temaClaro {
+    --fundo: #ffffff;
+    --superficie: #b8e8bd;
+    --superficie-hover: #ebe8e0;
+    --texto: #2e2e2c;
+    --texto-secundario: #56544e;
+    --titulo: #2e2e2c;
+    --borda: #cfc9bc;
+    --borda-campo: #224e38;
+    --borda-destaque: #224e38;
+    --borda-foco: #183a29;
+    --primaria: #224e38;
+    --primaria-hover: #183a29;
+    --primaria-texto: #224e38;
+    --botao-texto: #f8f6f1;
+    --terciaria: #2e2e2c;
+    --botao-tema-bg: #2e2e2c;
+    --botao-tema-hover: #3d3c37;
+    --borda-botao-tema: transparent;
+    --perigo: #b8424f;
+    --perigo-hover: #99303c;
+    --foco-anel: rgba(34, 78, 56, 0.22);
+    --sombra: rgba(36, 35, 30, 0.08);
+    --sombra-forte: rgba(24, 24, 20, 0.25);
+}
+
+:root[data-tema="escuro"],
+#temaEscuro {
+    --fundo: #232422;
+    --superficie: #2d2e2b;
+    --superficie-hover: #383a36;
+    --texto: #0e562c;
+    --texto-secundario: #4ea572;
+    --titulo: #216940;
+    --borda: #424242;
+    --borda-campo: #3f4143;
+    --borda-destaque: #d0d4d8;
+    --borda-foco: #d0d4d8;
+    --primaria: #275e43;
+    --primaria-hover: #377d59;
+    --primaria-texto: #118b46;
+    --botao-texto: #f4f2ec;
+    --terciaria: #2e7f51;
+    --botao-tema-bg: #353733;
+    --botao-tema-hover: #3c3c3c;
+    --borda-botao-tema: #373737;
+    --perigo: #c94d5b;
+    --perigo-hover: #b03e4b;
+    --foco-anel: rgba(99, 199, 142, 0.3);
+    --sombra: rgba(0, 0, 0, 0.36);
+    --sombra-forte: rgba(0, 0, 0, 0.55);
+}
+
+#temaEscuro,
+#temaClaro {
+    position: relative;
+    background-color: var(--fundo);
+    color: var(--texto);
+
+    min-height: 100vh;
+    padding: 20px 20px 72px;
+}
+
+/* =========================
+   TÍTULOS E TEXTOS
+========================= */
+
+h1,
+h2,
+h3 {
+    color: var(--titulo, #2e2e2c);
+    margin-bottom: 15px;
+}
+
+p {
+    color: var(--texto-secundario, #56544e);
+    line-height: 1.5;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--borda, #cfc9bc);
+    margin: 25px 0;
+}
+
+/* =========================
+   FORMULÁRIOS COMPARTILHADOS
+========================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    max-width: 600px;
+    margin: 15px 0;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    background-color: var(--superficie, #f4f2ec);
+    color: var(--texto, #2e2e2c);
+    border: 2px solid var(--borda-campo, #224e38);
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-login {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto 16px;
+}
+
+/* =========================
+   LISTAS COMPARTILHADAS
+========================= */
+
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+li {
+    display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 12px;
+
+    padding: 15px;
+
+    background-color: var(--superficie, #f4f2ec);
+    border: 1px solid var(--borda, #cfc9bc);
+    border-radius: 10px;
+}
+
+li strong {
+    flex: 1;
+}
+
+li button:last-child {
+    background-color: var(--perigo, #b8424f);
+}
+
+li button:last-child:hover {
+    background-color: var(--perigo-hover, #99303c);
+}
+
+/* =========================
+   RESPONSIVIDADE GLOBAL
+========================= */
+
+@media (max-width: 650px) {
+    #temaEscuro,
+    #temaClaro {
+        padding: 12px 12px 68px;
+    }
 
     li {
-      flex: 1 1 calc(50% - 8px);
+        align-items: flex-start;
     }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
 }

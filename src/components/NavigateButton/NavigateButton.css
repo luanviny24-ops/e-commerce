@@ -1,0 +1,8 @@
+.navigation {
+    color: var(--primaria-texto, #224e38);
+    text-decoration: none;
+}
+
+.navigation:hover {
+    text-decoration: underline;
+}

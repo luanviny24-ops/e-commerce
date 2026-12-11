@@ -1,0 +1,98 @@
+#temaEscuro:has(> hr + section) > .navigation,
+#temaClaro:has(> hr + section) > .navigation {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    background-color: var(--primaria, #224e38);
+    color: var(--botao-texto, #f8f6f1);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+#temaEscuro:has(> hr + section) > .navigation:hover,
+#temaClaro:has(> hr + section) > .navigation:hover {
+    background-color: var(--primaria-hover, #183a29);
+    color: var(--botao-texto, #f8f6f1);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+#temaEscuro:has(> hr + section) > div,
+#temaClaro:has(> hr + section) > div,
+#temaEscuro:has(> hr + section) > section,
+#temaClaro:has(> hr + section) > section {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#temaEscuro:has(> hr + section) hr,
+#temaClaro:has(> hr + section) hr {
+    max-width: 600px;
+    margin: 28px auto;
+}
+
+#temaEscuro:has(> hr + section) h1,
+#temaClaro:has(> hr + section) h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin: 12px 0 16px;
+}
+
+#temaEscuro:has(> hr + section) h2,
+#temaClaro:has(> hr + section) h2,
+#temaEscuro:has(> hr + section) h3,
+#temaClaro:has(> hr + section) h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+#temaEscuro:has(> hr + section) h2:has(+ p),
+#temaClaro:has(> hr + section) h2:has(+ p) {
+    margin-bottom: 8px;
+}
+
+#temaEscuro:has(> hr + section) p,
+#temaClaro:has(> hr + section) p {
+    margin-bottom: 16px;
+}
+
+#temaEscuro:has(> hr + section) form,
+#temaClaro:has(> hr + section) form {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#temaEscuro:has(> hr + section) ul,
+#temaClaro:has(> hr + section) ul {
+    max-width: 600px;
+    margin: 16px auto 0;
+}
+
+#temaEscuro:has(> hr + section) li strong,
+#temaClaro:has(> hr + section) li strong {
+    text-align: left;
+}
+
+@media (max-width: 650px) {
+    #temaEscuro:has(> hr + section),
+    #temaClaro:has(> hr + section) {
+        padding-top: 60px;
+    }
+
+    #temaEscuro:has(> hr + section) > .navigation,
+    #temaClaro:has(> hr + section) > .navigation {
+        top: 12px;
+        left: 12px;
+    }
+}

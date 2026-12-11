@@ -12,7 +12,7 @@
   gap: 12px;
   padding: 12px 16px;
   margin-bottom: 10px;
-  border: 1px solid currentColor;
+  border: 1px solid var(--borda, #cfc9bc);
   border-radius: 8px;
 }
 
@@ -30,6 +30,11 @@
 }
 
 .erro {
-  color: #ff6b6b;
+  color: var(--perigo, #b93844);
   font-weight: bold;
+}
+
+#temaEscuro .erro,
+:root[data-tema="escuro"] .erro {
+  color: #f07b85;
 }
